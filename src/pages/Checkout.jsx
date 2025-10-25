@@ -1,16 +1,38 @@
 import { useState } from 'react'
 import { useCart } from '../context/CartContext'
 import { formatPKRFromUsd } from '../utils/currency'
+import { showAlert } from '../utils/alerts'
 
 export default function Checkout() {
   const { items, total, clearCart } = useCart() || {}
   const [submitted, setSubmitted] = useState(false)
 
-  function placeOrder(e) {
+  async function placeOrder(e) {
     e.preventDefault()
     // In real app you'd post order to server. We'll simulate success.
-    setSubmitted(true)
-    clearCart && clearCart()
+    try {
+      const formData = new FormData(e.target)
+      const data = Object.fromEntries(formData)
+      
+      // Show loading state
+      await showAlert.success('Processing...', 'Please wait while we process your order')
+      
+      // Simulate API call delay
+      await new Promise(r => setTimeout(r, 1000))
+      
+      setSubmitted(true)
+      clearCart && clearCart()
+      
+      await showAlert.success(
+        'Order Placed Successfully!',
+        'Thank you for your purchase. You will receive an email confirmation shortly.'
+      )
+    } catch (error) {
+      showAlert.error(
+        'Order Failed',
+        'There was an error processing your order. Please try again.'
+      )
+    }
   }
 
   if (submitted) return (

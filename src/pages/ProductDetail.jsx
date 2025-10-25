@@ -3,6 +3,7 @@ import { useParams } from 'react-router-dom'
 import api from '../utils/api'
 import { useCart } from '../context/CartContext'
 import { formatPKRFromUsd } from '../utils/currency'
+import { showAlert } from '../utils/alerts'
 
 export default function ProductDetail() {
   const { id } = useParams()
@@ -16,7 +17,15 @@ export default function ProductDetail() {
     setLoading(true)
     api.get(`/products/${id}`)
       .then((res) => { if (mounted) setProduct(res.data) })
-      .catch((err) => { if (mounted) setError(err.message || 'Failed to load') })
+      .catch((err) => { 
+        if (mounted) {
+          setError(err.message || 'Failed to load')
+          showAlert.error(
+            'Error Loading Product',
+            err.message || 'Failed to load product details. Please try again later.'
+          )
+        }
+      })
       .finally(() => mounted && setLoading(false))
 
     return () => { mounted = false }
@@ -37,7 +46,12 @@ export default function ProductDetail() {
         <p className="text-gray-700 dark:text-gray-300 mb-4">{product.description}</p>
         <div className="space-x-2">
           <button onClick={() => addItem && addItem(product, 1)} className="bg-sky-600 text-white px-4 py-2 rounded">Add to cart</button>
-          <button className="border px-4 py-2 rounded">Wishlist</button>
+          <button 
+            onClick={() => showAlert.info('Coming Soon', 'Wishlist feature will be available soon!')}
+            className="border px-4 py-2 rounded"
+          >
+            Wishlist
+          </button>
         </div>
       </div>
     </article>

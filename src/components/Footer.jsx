@@ -45,8 +45,8 @@ export default function Footer() {
 
       <div className="border-t border-gray-800 py-4">
         <div className="container mx-auto px-4 text-sm text-gray-500 flex items-center justify-between">
-          <div>© {new Date().getFullYear()} eCommerce Demo. All rights reserved.</div>
-          <div>Built with ❤️ • Demo</div>
+          <div>© {new Date().getFullYear()} eCommerce Store. All rights reserved.</div>
+          <div>Built with ❤️ • Store</div>
         </div>
       </div>
     </footer>

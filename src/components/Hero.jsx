@@ -1,10 +1,11 @@
 import { Link } from 'react-router-dom'
 import reactLogo from '../assets/react.svg'
 import { formatPKRFromUsd } from '../utils/currency'
+import Typewriter from 'typewriter-effect'
 
 export default function Hero({
   title = 'Find quality products at great prices',
-  subtitle = 'Browse our curated sample catalog. Fast delivery, reliable descriptions, and a clean shopping experience — built with Vite, React, Tailwind and Axios.',
+  subtitle = 'Shop smarter with our interactive store — fast loading, crisp design, and accurate sample data built on modern web tech',
   primaryCta = { label: 'Shop now', to: '/products' },
   secondaryCta = { label: 'Learn more', to: '/' },
   image = reactLogo,
@@ -18,9 +19,20 @@ export default function Hero({
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
           <div className="md:col-span-7 text-white">
             <div className="inline-block bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full text-sm font-medium mb-4">
-              Featured • Demo
+              Featured • E-Commerce Store
             </div>
-            <h1 className="text-3xl md:text-5xl font-extrabold leading-tight drop-shadow-lg">{title}</h1>
+            <h1 className="text-3xl md:text-5xl font-extrabold leading-tight drop-shadow-lg">
+              <Typewriter
+                options={{
+                  strings: [title],
+                  autoStart: true,
+                  loop: true,
+                  delay: 50,
+                  deleteSpeed: 50,
+                  pauseFor: 2500,
+                }}
+              />
+            </h1>
             <p className="mt-4 text-white/90 max-w-2xl">{subtitle}</p>
 
             <div className="mt-8 flex flex-wrap gap-3">
@@ -36,7 +48,7 @@ export default function Hero({
               </Link>
             </div>
 
-            <div className="mt-6 text-sm text-white/80">No credit card required • Demo data from fakestoreapi.com</div>
+            <div className="mt-6 text-sm text-white/80">Free to try • Instantly explore sample data — no signup, no payment</div>
           </div>
 
           <div className="md:col-span-5">

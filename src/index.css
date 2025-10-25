@@ -1,3 +1,4 @@
+/* Tailwind v4 changed layer directives: include Preflight and utilities. */
 @import "tailwindcss";
 
 /* Project customizations (kept small since Tailwind handles most styling) */
