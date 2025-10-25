@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+/* Project customizations (kept small since Tailwind handles most styling) */
+:root {
+	--max-w: 1200px;
+}
+
+body {
+	margin: 0;
+	font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+.container {
+	max-width: var(--max-w);
+}

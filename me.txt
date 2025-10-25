@@ -1,0 +1,231 @@
+import React, { useState } from 'react';
+import { Calculator, Clock, DollarSign, Users, ChevronDown, ChevronUp } from 'lucide-react';
+
+export default function ProjectEstimate() {
+  const [hourlyRate, setHourlyRate] = useState(50);
+  const [developerLevel, setDeveloperLevel] = useState('mid');
+  const [expandedSections, setExpandedSections] = useState({});
+
+  const toggleSection = (section) => {
+    setExpandedSections(prev => ({
+      ...prev,
+      [section]: !prev[section]
+    }));
+  };
+
+  const levelMultipliers = {
+    junior: 1.3,
+    mid: 1.0,
+    senior: 0.7
+  };
+
+  const baseEstimates = {
+    setup: {
+      name: 'Project Setup & Configuration',
+      hours: 2,
+      tasks: ['Create React app', 'Install dependencies (React Router, Tailwind/Bootstrap)', 'Set up project structure', 'Configure routing']
+    },
+    routing: {
+      name: 'React Router Implementation',
+      hours: 2,
+      tasks: ['Set up routes for Home, Cart, Checkout', 'Create Header with navigation', 'Implement cart count badge']
+    },
+    homePage: {
+      name: 'Home Page - Product Listing',
+      hours: 6,
+      tasks: ['Fetch products from API', 'Create product card component', 'Implement grid layout', 'Add to cart functionality', 'Price range slider filter', 'Responsive design']
+    },
+    cartPage: {
+      name: 'Cart Page',
+      hours: 4,
+      tasks: ['Display cart items', 'Quantity controls (+/-)', 'Delete item functionality', 'Calculate totals', 'Empty cart state']
+    },
+    checkoutPage: {
+      name: 'Checkout Page',
+      hours: 4,
+      tasks: ['Order summary display', 'Form with validation', 'Submit handler', 'Success alert', 'Clear cart & redirect']
+    },
+    stateManagement: {
+      name: 'State Management & Cart Logic',
+      hours: 3,
+      tasks: ['Global cart state (Context/Redux)', 'Add/remove/update cart functions', 'Cart calculations']
+    },
+    styling: {
+      name: 'Responsive Design & Polish',
+      hours: 3,
+      tasks: ['Mobile responsiveness', 'Cross-browser testing', 'UI polish & animations', 'Error states']
+    },
+    bonus: {
+      name: 'Bonus Features (Optional)',
+      hours: 6,
+      tasks: ['Search bar implementation', 'Category filter', 'Loading spinner', 'localStorage persistence', 'Product detail page']
+    },
+    testing: {
+      name: 'Testing & Bug Fixes',
+      hours: 3,
+      tasks: ['Manual testing', 'Fix bugs', 'Edge case handling', 'Performance optimization']
+    }
+  };
+
+  const calculateAdjustedHours = (baseHours) => {
+    return Math.round(baseHours * levelMultipliers[developerLevel] * 10) / 10;
+  };
+
+  const coreHours = Object.keys(baseEstimates)
+    .filter(key => key !== 'bonus')
+    .reduce((sum, key) => sum + calculateAdjustedHours(baseEstimates[key].hours), 0);
+
+  const bonusHours = calculateAdjustedHours(baseEstimates.bonus.hours);
+  const totalHours = coreHours + bonusHours;
+
+  const coreCost = coreHours * hourlyRate;
+  const totalCost = totalHours * hourlyRate;
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 p-6">
+      <div className="max-w-5xl mx-auto">
+        <div className="bg-white rounded-lg shadow-xl p-8 mb-6">
+          <h1 className="text-3xl font-bold text-gray-800 mb-2">Mini E-Commerce Website Estimate</h1>
+          <p className="text-gray-600 mb-6">React + Fake Store API Project</p>
+
+          {/* Controls */}
+          <div className="grid md:grid-cols-2 gap-4 mb-8 p-4 bg-gray-50 rounded-lg">
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">
+                Developer Level
+              </label>
+              <select 
+                value={developerLevel}
+                onChange={(e) => setDeveloperLevel(e.target.value)}
+                className="w-full p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              >
+                <option value="junior">Junior (slower pace)</option>
+                <option value="mid">Mid-Level</option>
+                <option value="senior">Senior (faster pace)</option>
+              </select>
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">
+                Hourly Rate: ${hourlyRate}
+              </label>
+              <input
+                type="range"
+                min="25"
+                max="150"
+                step="5"
+                value={hourlyRate}
+                onChange={(e) => setHourlyRate(Number(e.target.value))}
+                className="w-full"
+              />
+              <div className="flex justify-between text-xs text-gray-500 mt-1">
+                <span>$25</span>
+                <span>$150</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Summary Cards */}
+          <div className="grid md:grid-cols-3 gap-4 mb-8">
+            <div className="bg-gradient-to-br from-blue-500 to-blue-600 text-white rounded-lg p-4">
+              <div className="flex items-center mb-2">
+                <Clock className="w-5 h-5 mr-2" />
+                <span className="text-sm font-medium">Core Hours</span>
+              </div>
+              <div className="text-3xl font-bold">{coreHours}h</div>
+              <div className="text-sm opacity-90">~{Math.ceil(coreHours / 8)} days</div>
+            </div>
+            <div className="bg-gradient-to-br from-green-500 to-green-600 text-white rounded-lg p-4">
+              <div className="flex items-center mb-2">
+                <DollarSign className="w-5 h-5 mr-2" />
+                <span className="text-sm font-medium">Core Cost</span>
+              </div>
+              <div className="text-3xl font-bold">${coreCost.toLocaleString()}</div>
+              <div className="text-sm opacity-90">Without bonus features</div>
+            </div>
+            <div className="bg-gradient-to-br from-purple-500 to-purple-600 text-white rounded-lg p-4">
+              <div className="flex items-center mb-2">
+                <Calculator className="w-5 h-5 mr-2" />
+                <span className="text-sm font-medium">Total (w/ Bonus)</span>
+              </div>
+              <div className="text-3xl font-bold">${totalCost.toLocaleString()}</div>
+              <div className="text-sm opacity-90">{totalHours}h total</div>
+            </div>
+          </div>
+        </div>
+
+        {/* Detailed Breakdown */}
+        <div className="bg-white rounded-lg shadow-xl p-8">
+          <h2 className="text-2xl font-bold text-gray-800 mb-4">Detailed Breakdown</h2>
+          
+          {Object.entries(baseEstimates).map(([key, item]) => {
+            const adjustedHours = calculateAdjustedHours(item.hours);
+            const cost = adjustedHours * hourlyRate;
+            const isExpanded = expandedSections[key];
+            const isBonus = key === 'bonus';
+
+            return (
+              <div key={key} className={`mb-4 border rounded-lg ${isBonus ? 'border-purple-300 bg-purple-50' : 'border-gray-200'}`}>
+                <div 
+                  className="p-4 cursor-pointer flex items-center justify-between hover:bg-gray-50"
+                  onClick={() => toggleSection(key)}
+                >
+                  <div className="flex-1">
+                    <div className="flex items-center">
+                      <h3 className="font-semibold text-gray-800">
+                        {item.name}
+                        {isBonus && <span className="ml-2 text-xs bg-purple-500 text-white px-2 py-1 rounded">OPTIONAL</span>}
+                      </h3>
+                    </div>
+                  </div>
+                  <div className="flex items-center space-x-6">
+                    <div className="text-right">
+                      <div className="font-semibold text-gray-800">{adjustedHours}h</div>
+                      <div className="text-sm text-gray-500">${cost}</div>
+                    </div>
+                    {isExpanded ? <ChevronUp className="w-5 h-5 text-gray-400" /> : <ChevronDown className="w-5 h-5 text-gray-400" />}
+                  </div>
+                </div>
+                
+                {isExpanded && (
+                  <div className="px-4 pb-4 border-t border-gray-200">
+                    <ul className="mt-3 space-y-2">
+                      {item.tasks.map((task, idx) => (
+                        <li key={idx} className="flex items-start">
+                          <span className="text-blue-500 mr-2">•</span>
+                          <span className="text-gray-700 text-sm">{task}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Notes */}
+        <div className="bg-white rounded-lg shadow-xl p-8 mt-6">
+          <h2 className="text-xl font-bold text-gray-800 mb-4">Project Notes</h2>
+          <div className="space-y-3 text-gray-700">
+            <div className="flex items-start">
+              <span className="text-blue-500 mr-2 mt-1">📋</span>
+              <p><strong>Timeline:</strong> Core features can be completed in {Math.ceil(coreHours / 8)}-{Math.ceil(coreHours / 6)} working days depending on daily hours committed.</p>
+            </div>
+            <div className="flex items-start">
+              <span className="text-green-500 mr-2 mt-1">✅</span>
+              <p><strong>Deliverables:</strong> Fully functional e-commerce site with routing, cart, checkout, and responsive design.</p>
+            </div>
+            <div className="flex items-start">
+              <span className="text-purple-500 mr-2 mt-1">⚡</span>
+              <p><strong>Tech Stack:</strong> React, React Router, Tailwind CSS, Fake Store API.</p>
+            </div>
+            <div className="flex items-start">
+              <span className="text-orange-500 mr-2 mt-1">⚠️</span>
+              <p><strong>Assumptions:</strong> Estimates assume no major design revisions, API availability, and standard development environment.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
