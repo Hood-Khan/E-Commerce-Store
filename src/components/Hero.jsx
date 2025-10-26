@@ -27,8 +27,8 @@ export default function Hero({
                   strings: [title],
                   autoStart: true,
                   loop: true,
-                  delay: 50,
-                  deleteSpeed: 50,
+                  delay: 100,
+                  deleteSpeed: 100,
                   pauseFor: 2500,
                 }}
               />

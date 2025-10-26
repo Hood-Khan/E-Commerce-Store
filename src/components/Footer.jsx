@@ -5,7 +5,7 @@ export default function Footer() {
     <footer className="bg-gray-900 text-gray-200">
       <div className="container mx-auto px-4 py-12 grid grid-cols-1 md:grid-cols-3 gap-8">
         <div>
-          <h4 className="text-lg font-bold text-white">eCommerce Demo</h4>
+          <h4 className="text-lg font-bold text-white">eCommerce Store</h4>
           <p className="mt-2 text-sm text-gray-400">A small demo store built with Vite, React, Tailwind and Axios. Demo data provided by fakestoreapi.com.</p>
         </div>
 
